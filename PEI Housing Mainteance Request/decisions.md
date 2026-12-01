@@ -269,3 +269,24 @@
 - Reverse if: IT will not host the form in Azure or give the app registration access to a SharePoint site. Then the fallback is Microsoft Forms with a SharePoint list, which loses photos without sign-in.
 - Supersedes: "The platform is picked by a one-week trial of Notion and Freshdesk" and "Option B falls back to Microsoft Forms if IT has not approved Freshdesk by 24 Nov" (2026-11-20).
 - Rests on: Ernest, 2026-11-23; Matt's written answers, 2026-11-23
+
+## 2026-11-24 · Repeats are detected automatically and are the follow-up trigger
+- Decided by: the demo meeting, 2026-11-24 (follow up only when a request is submitted two or three times); Claude, default (how a repeat is detected)
+- Why: Coordinators do not chase properties on a timer. A repeat report is the signal, so the queue has to show repeats without anyone spotting them by eye.
+- How it works:
+  - A new request repeats an open one (New, Needs Info or Sent to Property) when the place, the apartment and the kind of problem match. The kind of problem is the category code, so a leak and a toilet are both plumbing.
+  - Apartments are compared loosely: "Apt 214", "#214" and "214" match.
+  - The new request gets *Repeat Of*. The original gets *Times Reported Again*, *Last Reported Again* and a line in its activity log.
+  - View **2a Follow up (reported again)** lists the originals, most-repeated first.
+  - There is no age limit while the original is open. A closed, fixed or duplicate original does not count, so a new problem in the same place starts fresh.
+  - A failed lookup never blocks a request.
+- Rejected: Matching on the exact problem label, because two workers often pick different plumbing labels for the same leak. A 7-day window, because a property that ignores a request for weeks is exactly the case to catch.
+- Rests on: Demo meeting notes, 2026-11-24 (Notion)
+
+## 2026-11-24 · A view-only coordinators' dashboard, signed in with Microsoft
+- Decided by: the demo meeting, 2026-11-24 (a dashboard for Tonya, Jordan and Matt to see trends, frequent reporters and common issues); Ernest (view-only first, styled like InvGate's board); Claude, default (the design)
+- What it shows: status tiles that filter the board, one card per request, search and sort, and insights for 30 or 90 days or all time. The insights are complexes with the most requests, most common problems, frequent reporters, and complexes where problems get reported again: the 80-20 view.
+- Open possible emergencies are pinned to the top. Requests are worked in SharePoint; each card links there.
+- Access: Static Web Apps built-in Microsoft sign-in, with a "coordinator" role given by invitation. The role is checked by the route rules and again in the API, so a config mistake cannot expose worker details.
+- Rejected for now: working requests from the dashboard (status, owner, Forward), because it doubles the work while SharePoint already does it; Power BI, because of licences and a less direct look.
+- Rests on: Demo meeting notes, 2026-11-24; Ernest, 2026-11-24
